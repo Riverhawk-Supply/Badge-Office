@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://yxejpzbsbwfovpumpjlw.supabase.co; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Badge Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;color:#2A2A2A;background:#F4F4F4;font-size:15px}
+a{color:#1E5BA8}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1E5BA8;outline-offset:2px}
+h1,h2,h3{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.top{background:#fff;border-bottom:3px solid #FF7214}
+.top .wrap{padding:14px 24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.brand{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.brand img{display:block;width:161px;height:46px}
+.brand .ttl{display:flex;flex-direction:column;gap:2px;padding-left:18px;border-left:1px solid #C5C5C5}
+.brand h1{font-size:22px;font-weight:700}
+.sub{font-size:13px;color:#4A4A4A}
+.who{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.strip{background:#E5E5E5;border-bottom:1px solid #C5C5C5}
+.strip .wrap{padding:10px 24px;font-size:13px}
+nav.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid #E5E5E5;margin-top:16px}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 16px;font-size:15px;font-weight:600;color:#2A2A2A;min-height:44px}
+nav.tabs button[aria-current="true"]{border-bottom-color:#FF7214}
+section.pg{display:flex;flex-direction:column;gap:16px;padding:20px 0 64px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.between{justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:4px}
+.muted{color:#4A4A4A}
+.s13{font-size:13px}.s14{font-size:14px}.s12{font-size:12px}
+.lbl{font-size:12px;font-weight:600;color:#4A4A4A}
+input[type=search],input[type=text],input[type=password],select{padding:10px 12px;font:inherit;font-size:15px;border:1px solid #696969;border-radius:8px;background:#fff;min-height:44px;max-width:100%}
+.chip{padding:8px 12px;border-radius:999px;border:1px solid #696969;background:#fff;color:#2A2A2A;font-size:13px;font-weight:500;min-height:36px}
+.chip[aria-pressed="true"]{background:#2A2A2A;color:#fff;border-color:#2A2A2A}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{text-align:left;background:#fff;border:1px solid #E5E5E5;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;color:#2A2A2A}
+button.card:hover{border-color:#696969}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.team{background:#F4F4F4;color:#4A4A4A;font-weight:400}
+.g{background:#EFF2EC;color:#324421}.o{background:#FDE8D8;color:#973C00}.b{background:#E9EEF6;color:#10325C}.n{background:#F4F4F4;color:#4A4A4A}.r{background:#F5E9ED;color:#7B1938}.k{background:#2A2A2A;color:#fff}
+.panel{background:#fff;border:1px solid #E5E5E5;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.btn{padding:10px 14px;border-radius:8px;border:1px solid #2A2A2A;background:#fff;color:#2A2A2A;font-size:14px;font-weight:600;min-height:44px}
+.btn.dark{background:#2A2A2A;color:#fff}
+.btn.danger{background:#7B1938;border-color:#7B1938;color:#fff}
+.btn.soft{border-color:#696969}
+.btn.orange{background:#FF7214;border-color:#FF7214;color:#2A2A2A}
+.link{background:none;border:0;padding:0;color:#1E5BA8;font-size:14px;font-weight:600;text-align:left}
+.link.pad{padding:8px 0;min-height:44px}
+.lv{padding:8px 14px;border-radius:8px;border:1px solid #696969;background:#fff;color:#2A2A2A;font-size:14px;font-weight:600;min-height:44px;min-width:72px}
+.lv[aria-pressed="true"]{background:#2A2A2A;border-color:#2A2A2A;color:#fff}
+.lv.off[aria-pressed="true"]{background:#696969;border-color:#696969}
+.lv.plan[aria-pressed="true"]{background:#973C00;border-color:#973C00}
+.sw{width:52px;height:30px;border-radius:999px;border:1px solid #696969;background:#C5C5C5;padding:2px;display:flex;justify-content:flex-start}
+.sw[aria-pressed="true"]{background:#5B7D3C;border-color:#5B7D3C;justify-content:flex-end}
+.sw span{width:24px;height:24px;border-radius:999px;background:#fff;border:1px solid #696969}
+table.t{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:1px solid #E5E5E5;border-radius:10px;overflow:clip}
+.t th,.t td{text-align:left;padding:10px 14px;border-bottom:1px solid #E5E5E5;font-size:14px;vertical-align:top;overflow-wrap:anywhere}
+.t thead th{font-size:12px;font-weight:600;color:#4A4A4A;background:#F4F4F4}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+.t tbody th{font-weight:400}
+.empty{padding:20px;background:#fff;border:1px dashed #696969;border-radius:10px;font-size:14px;color:#4A4A4A}
+.warn{padding:12px 14px;border-radius:8px;background:#FDE8D8;color:#973C00;font-size:14px;line-height:1.45}
+.info{padding:12px 14px;border-radius:8px;background:#E9EEF6;color:#10325C;font-size:14px;line-height:1.45}
+.ov{position:fixed;inset:0;background:rgba(20,22,28,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;z-index:20}
+.dlg{background:#fff;border-radius:12px;max-width:560px;width:100%;padding:24px;display:flex;flex-direction:column;gap:14px}
+.dlg h2{font-size:20px}
+.dlg ul{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.gate .dlg{max-width:440px;border:1px solid #E5E5E5;border-top:4px solid #FF7214}
+.gate input{width:100%}
+.msg{font-size:14px;color:#7B1938;min-height:20px}
+.msg.ok{color:#324421}
+.bigpin{font-size:34px;font-weight:700;letter-spacing:6px;text-align:center;padding:14px;border:2px dashed #2A2A2A;border-radius:10px;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2A2A2A;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;max-width:90vw;z-index:40;display:none}
+#toast.bad{background:#7B1938}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 16px}
+.checks label{display:flex;gap:6px;align-items:center;font-size:14px;min-height:32px}
+.gbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 16px;align-items:start;border:1px solid #E5E5E5;border-radius:8px;padding:8px 12px;max-height:300px;overflow:auto}
+.ggrp{display:flex;flex-direction:column}
+.gchk{display:flex;gap:6px;align-items:center;font-size:14px;min-height:30px;font-weight:600}
+.gchk.in{padding-left:22px;font-weight:400}
+.foot{font-size:12px;color:#4A4A4A;padding:0 0 32px}
+@media (max-width:560px){.who{align-items:flex-start}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+if (window.top !== window.self) { document.documentElement.innerHTML = ''; throw new Error('This page does not open inside another page.'); }
+/* Badge Office. One file. It holds no names and no data: everything comes from
+   the database after a key holder signs in with their PIN. The key below is the
+   project's public (publishable) key. Every Badge Office action this page calls
+   checks the badge in the database before it does anything. */
+const CFG = { url: 'https://yxejpzbsbwfovpumpjlw.supabase.co', key: 'sb_publishable_TXRcm05g4VHVX2Zews28hA_8D4L3HED', version: '1.0', built: '12/14/2026' };
+const LOGO = 'data:image/png;base64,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';
+const L = ['Off', 'View', 'Work', 'Manage'];
+const S = { token: null, me: null, D: null, view: 'people', person: null, tool: null, q: '', grp: 'All', addQ: '', logQ: '', showOpens: true, modal: null, busy: false, gate: { step: 'signin', msg: '', ok: false, name: '' } };
+let PIN_HOLD = null; // the PIN just typed, kept only while the sign-in steps finish
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const et = (ts, withTime) => { if (!ts) return ''; const d = new Date(ts); const o = { timeZone: 'America/New_York', month: 'numeric', day: 'numeric' }; if (withTime) { o.hour = 'numeric'; o.minute = '2-digit'; } return d.toLocaleString('en-US', o); };
+const etYear = ts => new Date(ts).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'numeric', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+async function rpc(fn, args) {
+  const r = await fetch(CFG.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) });
+  if (!r.ok) throw new Error('The database answered ' + r.status + '.');
+  return r.json();
+}
+function toast(t, bad) { const e = $('toast'); e.textContent = t; e.className = bad ? 'bad' : ''; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => { e.style.display = 'none'; }, bad ? 7000 : 3500); }
+
+const ERR = {
+  signed_out: 'Your sign-in ended. Sign in again.',
+  not_a_key_holder: 'This badge does not hold a Badge Office key.',
+  must_set_pin: 'Set your own PIN first.',
+  person_terminated: 'This person is terminated. Undo the termination first.',
+  no_such_person: 'That person is no longer on the list. Reload the page.',
+  no_such_tool: 'That tool is not managed from the Badge Office.',
+  no_such_room: 'That room does not exist.',
+  needs_tool_access: 'Give them a level on the tool first, then open the room.',
+  last_reviewer: 'This is the last customer application reviewer. Open the room for someone else first.',
+  cannot_terminate_yourself: 'You cannot terminate yourself. Another key holder has to do it.',
+  name_needed: 'Enter a full name (3 to 60 characters).',
+  name_taken: 'Someone with that name is already on the list.',
+  group_needed: 'Pick at least one group.',
+  reports_to_unknown: 'Pick a reports-to name from the list.',
+  group_unknown: 'One of those groups is not on the list.',
+  no_badge: 'This person has no badge yet.',
+  bad_level: 'That level is not valid.'
+};
+const say = r => ERR[r.error] || ('Not done (' + r.error + ').');
+
+/* ---------- the sign-in desk and the office door ---------- */
+function gateShow(step, msg, ok) { S.gate.step = step; S.gate.msg = msg || ''; S.gate.ok = !!ok; renderGate(); }
+function renderGate() {
+  const g = S.gate; let h = '';
+  if (g.step === 'signin') {
+    h = '<h2>Sign in to the Badge Office</h2>'
+      + '<div class="s14 muted">Use the same name and PIN as your Riverhawk badge. The office opens for key holders only, and asks for your PIN each time.</div>'
+      + '<div class="col"><label class="lbl" for="g-name">Your name or work email</label><input id="g-name" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" value="' + esc(g.name) + '"></div>'
+      + '<div class="col"><label class="lbl" for="g-pin">PIN</label><input id="g-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></div>'
+      + '<button class="btn dark" data-a="g-signin">Open the office</button>';
+  } else if (g.step === 'setpin') {
+    h = '<h2>Choose a new PIN</h2>'
+      + '<div class="s14 muted">' + esc(g.why || '') + ' Key holders need 8 to 12 digits. Repeats and runs like 12345678 are refused.</div>'
+      + '<div class="col"><label class="lbl" for="g-new">New PIN</label><input id="g-new" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></div>'
+      + '<div class="col"><label class="lbl" for="g-new2">New PIN again</label><input id="g-new2" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></div>'
+      + '<button class="btn dark" data-a="g-setpin">Save and open the office</button>'
+      + '<button class="link" data-a="g-cancel">Cancel and sign out</button>';
+  } else if (g.step === 'reopen') {
+    h = '<h2>The office closed after an hour</h2>'
+      + '<div class="s14 muted">Signed in as ' + esc(S.me || g.name) + '. Enter your PIN to open it again. Nothing you already saved is lost.</div>'
+      + '<div class="col"><label class="lbl" for="g-pin">PIN</label><input id="g-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></div>'
+      + '<button class="btn dark" data-a="g-reopen">Open the office</button>'
+      + '<button class="link" data-a="g-cancel">Sign out</button>';
+  } else if (g.step === 'wait') {
+    h = '<h2>One moment</h2><div class="s14 muted">Checking with the building.</div>';
+  }
+  $('modal').innerHTML = '';
+  $('app').innerHTML = '<div class="gate"><div class="dlg" role="form" aria-label="Sign in">'
+    + '<img src="' + LOGO + '" alt="Riverhawk Industrial Supply" width="161" height="46" style="width:161px;height:46px">'
+    + h + '<div class="msg' + (g.ok ? ' ok' : '') + '" role="alert">' + esc(g.msg) + '</div>'
+    + '<div class="s12 muted">Badge Office v' + CFG.version + '</div></div></div>';
+  const f = $('g-name') && !g.name ? $('g-name') : ($('g-pin') || $('g-new')); if (f) f.focus();
+}
+async function signOut(msg) {
+  const t = S.token; S.token = null; S.D = null; S.me = null; PIN_HOLD = null;
+  if (t) { try { await rpc('ut_sign_out', { p_token: t }); } catch (e) {} }
+  S.gate.name = ''; gateShow('signin', msg || '');
+}
+async function gateSignIn() {
+  const name = $('g-name').value.trim().replace(/\s+/g, ' '), pin = $('g-pin').value;
+  if (!name) { $('g-name').focus(); return; } if (!pin) { $('g-pin').focus(); return; }
+  S.gate.name = name; gateShow('wait');
+  try {
+    const r = await rpc('ut_sign_in', { p_name: name, p_pin: pin });
+    if (!r.ok) {
+      if (r.error === 'locked') return gateShow('signin', 'Too many wrong tries. This name is locked until ' + et(r.locked_until, true) + ' Eastern.');
+      if (r.error === 'temp_expired') return gateShow('signin', 'That temporary PIN has expired. Ask a key holder for a new one.');
+      return gateShow('signin', 'That name and PIN do not match.' + (r.tries_left ? ' ' + r.tries_left + (r.tries_left === 1 ? ' try' : ' tries') + ' left before a 15-minute lock.' : ''));
+    }
+    S.token = r.token; PIN_HOLD = pin;
+    if (r.must_set_pin) { S.gate.why = 'You signed in with a temporary PIN.'; return gateShow('setpin'); }
+    await gateOpen();
+  } catch (e) { gateShow('signin', String(e.message || e)); }
+}
+async function gateOpen() {
+  gateShow('wait');
+  const r = await rpc('bo_open', { p_token: S.token, p_pin: PIN_HOLD });
+  if (!r.ok) {
+    if (r.error === 'need_stronger_pin') { S.gate.why = 'Your PIN works, but a Badge Office key needs a stronger one.'; return gateShow('setpin'); }
+    if (r.error === 'must_set_pin') { S.gate.why = 'You signed in with a temporary PIN.'; return gateShow('setpin'); }
+    if (r.error === 'not_a_key_holder') return signOut('Your badge is fine, but it does not hold a Badge Office key.');
+    if (r.error === 'locked') return signOut('Too many wrong tries. This badge is locked for 15 minutes.');
+    if (r.error === 'pin_wrong') return gateShow(S.D ? 'reopen' : 'signin', 'That PIN is not right.');
+    return signOut(say(r));
+  }
+  PIN_HOLD = null; S.me = r.name;
+  await load();
+}
+async function gateSetPin() {
+  const a = $('g-new').value, b = $('g-new2').value;
+  if (!/^[0-9]{8,12}$/.test(a)) return gateShow('setpin', 'A key holder PIN is 8 to 12 digits.');
+  if (a !== b) return gateShow('setpin', 'The two entries do not match.');
+  const cur = PIN_HOLD; gateShow('wait');
+  try {
+    const r = await rpc('bo_set_pin', { p_token: S.token, p_current_pin: cur, p_new_pin: a });
+    if (!r.ok) {
+      const m = { pin_easy: 'That PIN is too easy to guess. Pick one that is not a repeat or a run.', pin_key_holder: 'A key holder PIN is 8 to 12 digits.', pin_format: 'A PIN is digits only, 8 to 12 of them.', pin_same: 'Pick a PIN different from the one you have now.', current_pin_wrong: 'Your current PIN was not accepted. Sign in again.', locked: 'This badge is locked for 15 minutes.', signed_out: 'Your sign-in ended. Sign in again.' }[r.error] || say(r);
+      if (r.error === 'current_pin_wrong' || r.error === 'locked' || r.error === 'signed_out') return signOut(m);
+      return gateShow('setpin', m);
+    }
+    PIN_HOLD = a; await gateOpen();
+  } catch (e) { gateShow('setpin', String(e.message || e)); }
+}
+async function gateReopen() {
+  const pin = $('g-pin').value; if (!pin) { $('g-pin').focus(); return; }
+  PIN_HOLD = pin;
+  try { await gateOpen(); } catch (e) { gateShow('reopen', String(e.message || e)); }
+}
+
+/* ---------- loading and acting ---------- */
+async function load() {
+  const r = await rpc('bo_office', { p_token: S.token });
+  if (!r.ok) return fail(r);
+  const D = r; D.pById = {}; D.pByName = {}; D.tById = {}; D.exMap = {}; D.roomSet = {}; D.gBy = {};
+  D.groups.forEach(g => { D.gBy[g.name] = g; });
+  D.people.forEach(p => { D.pById[p.id] = p; D.pByName[p.name] = p; });
+  D.tools.forEach(t => { D.tById[t.id] = t; });
+  D.ex.forEach(e => { D.exMap[e.p + '|' + e.t] = e; });
+  D.rooms.forEach(x => { D.roomSet[x.p + '|' + x.t + '|' + x.r] = true; });
+  S.D = D; S.me = D.me;
+  if (S.person && !D.pById[S.person]) { S.person = null; S.view = 'people'; }
+  if (S.tool && !D.tById[S.tool]) { S.tool = null; S.view = 'tools'; }
+  render();
+}
+function fail(r) {
+  if (r.error === 'office_closed') { S.modal = null; return gateShow('reopen', ''); }
+  if (r.error === 'signed_out' || r.error === 'not_a_key_holder' || r.error === 'must_set_pin') return signOut(say(r));
+  toast(say(r), true); return null;
+}
+async function act(fn, args, done) {
+  if (S.busy) return; S.busy = true; document.body.style.cursor = 'progress';
+  try {
+    const r = await rpc(fn, Object.assign({ p_token: S.token }, args));
+    if (!r.ok) { fail(r); return; }
+    if (done) done(r);
+    await load();
+  } catch (e) { toast(String(e.message || e), true); }
+  finally { S.busy = false; document.body.style.cursor = ''; }
+}
+
+/* ---------- reading the data ---------- */
+const managed = () => S.D.tools.filter(t => t.kind !== 'other');
+const lvl = (p, t) => (p.lv && p.lv[t.id]) || 0;
+const dfl = (p, t) => (p.dl && p.dl[t.id]) || 0;
+const exOf = (p, t) => S.D.exMap[p.id + '|' + t.id];
+const gone = p => p.status !== 'active';
+const gPar = n => { const g = S.D.gBy[n]; return g ? g.parent : null; };
+const gTop = n => gPar(n) || n;
+const gLabel = n => (gPar(n) ? gPar(n) + ' › ' + n : n);
+const inGroup = (p, n) => p.groups.some(g => g === n || gPar(g) === n || gPar(n) === g);
+const groupsOf = p => p.groups.map(gLabel).join(' · ');
+function ruleFor(p, t) { let best = null; t.rules.forEach(r => { const hit = inGroup(p, r.target); if (hit && (!best || r.level > best.level)) best = r; }); return best; }
+function source(p, t) {
+  if (gone(p)) return 'Off because this person is terminated';
+  const e = exOf(p, t), r = ruleFor(p, t), d = r ? r.level : 0;
+  if (e) return (e.level > d ? 'Raised for this person' : (e.level < d ? 'Lowered for this person' : 'Set for this person')) + ' by ' + e.by + ', ' + et(e.at);
+  if (r) return 'From the ' + r.target + ' group';
+  return 'Not included by any group';
+}
+const TAG = { badge: ['On the badge', 'g'], orange: ['Listed', 'o'], planned: ['Planned', 'b'], other: ['Separate building', 'n'] };
+const BAR = { badge: '#5B7D3C', orange: '#FF7214', planned: '#1E5BA8', other: '#696969' };
+const tag = t => '<span class="pill ' + TAG[t.kind][1] + '">' + TAG[t.kind][0] + '</span>';
+function tempExpired(p) { return p.pin === 'temp' && p.pin_set_at && (Date.now() - new Date(p.pin_set_at).getTime()) > 14 * 864e5; }
+function pillOf(p) {
+  if (gone(p)) return ['Terminated', 'r'];
+  if (p.pin === 'own') return ['Badge active', 'g'];
+  if (p.pin === 'temp') return tempExpired(p) ? ['Temporary PIN expired', 'o'] : ['Temporary PIN', 'b'];
+  if (p.pin === 'unset') return ['PIN not set', 'n'];
+  return ['No badge yet', 'n'];
+}
+const pill = p => { const x = pillOf(p); return '<span class="pill ' + x[1] + '">' + x[0] + '</span>' + (p.locked_until && !gone(p) ? ' <span class="pill o">Locked</span>' : '') + (p.key ? ' <span class="pill k">Key holder</span>' : ''); };
+const subOf = p => p.title || groupsOf(p);
+const countFor = p => managed().filter(t => lvl(p, t) > 0).length;
+
+/* ---------- drawing ---------- */
+function render() {
+  if (!S.D) return renderGate();
+  const D = S.D, v = S.view;
+  let body = '';
+  if (v === 'person' && D.pById[S.person]) body = vPerson(D.pById[S.person]);
+  else if (v === 'tool' && D.tById[S.tool]) body = vTool(D.tById[S.tool]);
+  else if (v === 'tools') body = vTools();
+  else if (v === 'log') body = vLog();
+  else body = vPeople();
+  const cur = k => (k === 'people' && (v === 'people' || v === 'person')) || (k === 'tools' && (v === 'tools' || v === 'tool')) || (k === 'log' && v === 'log');
+  $('app').innerHTML =
+    '<div class="top"><div class="wrap"><div class="brand"><img src="' + LOGO + '" alt="Riverhawk Industrial Supply" width="161" height="46">'
+    + '<div class="ttl"><h1>Badge Office</h1><div class="sub">One badge per person. Every tool\'s access in one place.</div></div></div>'
+    + '<div class="who"><div class="sub">Signed in with your PIN as <span style="color:#2A2A2A;font-weight:600">' + esc(S.me) + '</span></div>'
+    + '<button class="link s13" data-a="signout">Close the office and sign out</button></div></div></div>'
+    + '<div class="strip"><div class="wrap">Changes here take effect right away and are written to the change log under your name.</div></div>'
+    + '<div class="wrap"><nav class="tabs" aria-label="Sections">'
+    + '<button data-a="go" data-v="people" aria-current="' + cur('people') + '">People</button>'
+    + '<button data-a="go" data-v="tools" aria-current="' + cur('tools') + '">Tools</button>'
+    + '<button data-a="go" data-v="log" aria-current="' + cur('log') + '">Change log</button></nav>'
+    + body + '<div class="foot">Badge Office v' + CFG.version + ' · built ' + CFG.built + ' · data as of ' + esc(etYear(D.now)) + ' Eastern</div></div>';
+  renderModal();
+}
+
+function peopleShown() {
+  const D = S.D, q = S.q.trim().toLowerCase();
+  return D.people.filter(p => (S.grp === 'All' || p.groups.some(g => gTop(g) === S.grp)) && (!q || (p.name + ' ' + groupsOf(p) + ' ' + p.title).toLowerCase().indexOf(q) >= 0));
+}
+function pCard(p) {
+  const n = countFor(p);
+  return '<button class="card" data-a="person" data-id="' + p.id + '"><span class="col" style="gap:2px"><span style="font-size:16px;font-weight:600">' + esc(p.name) + '</span><span class="s13 muted">' + esc(subOf(p)) + '</span></span>'
+    + '<span class="row" style="gap:6px">' + pill(p) + '</span>'
+    + '<span class="s13 muted">' + (n === 0 ? 'No tools yet' : (n === 1 ? '1 tool' : n + ' tools')) + '</span></button>';
+}
+function peopleGrid() {
+  const list = peopleShown(), D = S.D;
+  if (!list.length) return '<div class="empty">Nobody matches that search.</div>';
+  const kids = S.grp === 'All' ? [] : D.groups.filter(g => g.parent === S.grp);
+  if (!kids.length) return '<div class="grid">' + list.map(pCard).join('') + '</div>';
+  const sec = (label, ps) => (ps.length ? '<div class="col" style="gap:10px"><h3 style="font-size:15px">' + esc(label) + ' <span class="muted" style="font-weight:400">· ' + ps.length + '</span></h3><div class="grid">' + ps.map(pCard).join('') + '</div></div>' : '');
+  return '<div class="col" style="gap:20px">' + sec('Whole group', list.filter(p => p.groups.indexOf(S.grp) >= 0)) + kids.map(k => sec(k.name, list.filter(p => p.groups.indexOf(k.name) >= 0))).join('') + '</div>';
+}
+function peopleSummary() {
+  const D = S.D, badged = D.people.filter(p => !gone(p) && (p.pin === 'own' || p.pin === 'temp')).length;
+  return D.people.length + ' people on the list · ' + badged + ' have a badge · showing ' + peopleShown().length;
+}
+function vPeople() {
+  const D = S.D, tops = ['All'].concat(D.groups.filter(g => !g.parent && D.people.some(p => p.groups.some(x => gTop(x) === g.name))).map(g => g.name));
+  const mgr = S.grp !== 'All' && D.gBy[S.grp] ? D.gBy[S.grp].manager : '';
+  return '<section class="pg"><div class="row between"><div class="col"><h2 style="font-size:20px">People</h2><div class="s14 muted" id="psum">' + esc(peopleSummary()) + '</div></div>'
+    + '<div class="row" style="align-items:flex-end"><div class="col"><label class="lbl" for="q">Find a person, group or title</label><input id="q" type="search" value="' + esc(S.q) + '" placeholder="Start typing a name" style="width:280px"></div>'
+    + '<button class="btn" data-a="add-open">Add a person</button></div></div>'
+    + '<div class="row" style="gap:8px">' + tops.map(d => '<button class="chip" data-a="grp" data-d="' + esc(d) + '" aria-pressed="' + (S.grp === d) + '">' + esc(d) + '</button>').join('') + '</div>'
+    + (mgr ? '<div class="s14 muted">Managed by <b>' + esc(mgr) + '</b></div>' : '')
+    + '<div id="pgrid">' + peopleGrid() + '</div></section>';
+}
+
+function vPerson(p) {
+  const D = S.D, isGone = gone(p), k = p.pin;
+  const reports = D.people.filter(x => x.boss === p.name);
+  const boss = p.boss && D.pByName[p.boss];
+  let note = 'No badge yet. Issuing a first badge gives them a temporary PIN and turns on whatever their groups include.';
+  if (isGone) note = 'Terminated ' + et(p.term_at) + ' by ' + (p.term_by || 'a key holder') + '. Every badge tool is off and they are signed out.';
+  else if (k === 'own') note = 'Has their own PIN.' + (p.last_in ? ' Last signed in ' + et(p.last_in, true) + '.' : ' Has not signed in yet.');
+  else if (k === 'temp') note = tempExpired(p) ? 'Their temporary PIN from ' + et(p.pin_set_at) + ' has expired. Issue a new one.' : 'On a temporary PIN issued ' + et(p.pin_set_at) + '. It lasts 14 days. Tools stay shut until they choose their own PIN.';
+  else if (k === 'unset') note = 'Has a badge, but has not been given a PIN yet.';
+  if (p.locked_until && !isGone) note += ' Locked after wrong PIN tries until ' + et(p.locked_until, true) + ' Eastern.';
+  const myLog = D.log.filter(g => g.person === p.name);
+  const hasBadge = k !== 'none';
+  let h = '<section class="pg" style="gap:20px"><div><button class="link pad" data-a="go" data-v="people">Back to all people</button></div>'
+    + '<div class="row" style="gap:16px;align-items:stretch">'
+    + '<div class="panel" style="flex:2 1 420px"><div class="row between" style="align-items:flex-start"><div class="col"><h2 style="font-size:24px">' + esc(p.name) + '</h2><div class="muted">' + esc(subOf(p)) + '</div></div>'
+    + '<button class="btn soft" data-a="edit-open" data-id="' + p.id + '">Edit details</button></div>'
+    + '<div class="kv"><div class="col" style="gap:2px"><span class="lbl">Email</span><span class="s14">' + esc(p.email || 'None on file') + '</span></div><div class="col" style="gap:2px"><span class="lbl">Direct line</span><span class="s14">' + esc(p.line || 'None on file') + '</span></div></div>'
+    + '<div style="border-top:1px solid #E5E5E5;padding-top:14px" class="col"><span class="lbl">Where they sit</span>'
+    + (p.boss ? '<div class="row" style="gap:8px"><span class="s13 muted" style="width:96px">Reports to</span>' + (boss ? '<button class="btn soft" data-a="person" data-id="' + boss.id + '">' + esc(p.boss) + '</button>' : '<span class="s14">' + esc(p.boss) + '</span>') + '</div>' : '<div class="s13 muted">No reports-to on file.</div>')
+    + (reports.length ? '<div class="row" style="gap:8px;align-items:flex-start"><span class="s13 muted" style="width:96px;padding-top:10px">Direct reports</span><div class="row" style="flex:1 1 240px;gap:6px">' + reports.map(r => '<button class="btn soft" style="font-weight:400" data-a="person" data-id="' + r.id + '">' + esc(r.name) + '</button>').join('') + '</div></div>' : '')
+    + '</div></div>'
+    + '<div class="panel" style="flex:1 1 300px"><div class="row between"><h3 style="font-size:16px">Badge</h3><span>' + pill(p) + '</span></div>'
+    + '<div class="s14 muted" style="line-height:1.45">' + esc(note) + '</div>'
+    + (isGone ? '<button class="btn soft" data-a="restore" data-id="' + p.id + '">Undo termination</button>'
+      : '<div class="col" style="gap:8px"><button class="btn" data-a="reset-open" data-id="' + p.id + '">' + (hasBadge && k !== 'unset' ? 'Reset PIN' : 'Issue first badge') + '</button>'
+        + (p.locked_until ? '<button class="btn soft" data-a="unlock" data-id="' + p.id + '">Clear the sign-in lock</button>' : '')
+        + (p.id === D.me_id ? '<div class="s13 muted">You cannot terminate yourself.</div>' : '<button class="btn danger" data-a="term-open" data-id="' + p.id + '">Terminate: turn everything off</button>') + '</div>')
+    + (p.key ? '<div class="s13 muted">Holds a Badge Office key. Keys are given and taken away by a setup script, not on this page.</div>' : '')
+    + '</div></div>';
+  h += '<div class="col" style="gap:10px"><div class="col"><h3 style="font-size:18px">Access by tool</h3><div class="s14 muted">Each tool starts at what their groups give them: <b>' + esc(groupsOf(p)) + '</b>. Change a level here and it becomes an exception for this person only.'
+    + (hasBadge || isGone ? '' : ' They have no badge yet, so nothing opens until a first badge is issued.') + '</div></div>';
+  managed().forEach(t => {
+    const cur = lvl(p, t), ex = !isGone && exOf(p, t), plan = t.kind !== 'badge';
+    h += '<div class="card" style="gap:10px"><div class="row between"><div class="col" style="flex:1 1 280px;min-width:0"><div class="row" style="gap:8px"><button class="link" style="font-size:16px;color:#2A2A2A;text-decoration:underline;text-underline-offset:3px" data-a="tool" data-id="' + esc(t.id) + '">' + esc(t.name) + '</button>' + tag(t) + '</div>'
+      + '<div class="s13 muted">' + esc(source(p, t)) + '</div>'
+      + (plan ? '<div class="s13" style="color:#973C00">' + (t.kind === 'orange' ? 'This level is saved for later.' : 'Not launched yet. This level takes effect when the tool goes live.') + '</div>' : '') + '</div>'
+      + '<div class="row" role="group" aria-label="Access level for ' + esc(t.name) + '" style="gap:6px">'
+      + L.map((lab, i) => '<button class="lv' + (i === 0 ? ' off' : '') + (plan ? ' plan' : '') + '" aria-pressed="' + (i === cur) + '" data-a="level" data-id="' + p.id + '" data-t="' + esc(t.id) + '" data-l="' + i + '"' + (isGone ? ' disabled' : '') + '>' + lab + '</button>').join('') + '</div></div>'
+      + (ex ? '<div><button class="link s13" data-a="level" data-id="' + p.id + '" data-t="' + esc(t.id) + '" data-l="default">Go back to the default (' + L[dfl(p, t)] + ')</button></div>' : '')
+      + (t.rooms.length && cur > 0 ? '<div class="col" style="border-top:1px solid #E5E5E5;padding-top:10px;gap:8px"><span class="lbl">Rooms inside this tool</span>'
+        + t.rooms.map(r => { const on = !!S.D.roomSet[p.id + '|' + t.id + '|' + r.id]; return '<div class="row" style="gap:10px"><button class="sw" aria-pressed="' + on + '" aria-label="' + esc(r.label) + '" data-a="room" data-id="' + p.id + '" data-t="' + esc(t.id) + '" data-r="' + esc(r.id) + '" data-on="' + (!on) + '"><span></span></button><span class="s14">' + esc(r.label) + '</span><span class="s13 muted">' + (on ? 'Open for this person' : 'Closed') + '</span></div>'; }).join('') + '</div>' : '')
+      + '</div>';
+  });
+  h += '<div class="s13 muted">Nest is a separate building with its own sign-in. It is not managed from here.</div></div>';
+  h += '<div class="col" style="gap:10px"><h3 style="font-size:18px">Changes to this person</h3>'
+    + (myLog.length ? '<table class="t"><thead><tr><th scope="col" style="width:18%">When</th><th scope="col" style="width:24%">Changed by</th><th scope="col">What changed</th></tr></thead><tbody>'
+      + myLog.map(g => '<tr><td>' + esc(et(g.at, true)) + '</td><td>' + esc(g.who) + '</td><td>' + esc(g.what) + '</td></tr>').join('') + '</tbody></table>'
+      : '<div class="empty">No changes recorded yet.</div>') + '</div></section>';
+  return h;
+}
+
+function vTools() {
+  const D = S.D;
+  const card = t => { const n = D.people.filter(p => lvl(p, t) > 0).length;
+    return '<button class="card" style="border-top:4px solid ' + BAR[t.kind] + '" data-a="tool" data-id="' + esc(t.id) + '"><span class="row" style="gap:8px"><span style="font-size:16px;font-weight:600">' + esc(t.name) + '</span>' + tag(t) + '</span>'
+      + '<span class="s13 muted">Owner: ' + esc(t.owner) + '</span><span class="s13 muted">Level: ' + esc(t.audience) + '</span>'
+      + '<span class="s14" style="font-weight:600">' + (t.kind === 'other' ? 'Managed in ' + esc(t.name) : (n === 1 ? '1 person' : n + ' people') + (t.kind === 'badge' ? ' have access' : ' planned')) + '</span></button>'; };
+  const grp = (title, note, kinds) => { const ts = D.tools.filter(t => kinds.indexOf(t.kind) >= 0); if (!ts.length) return '';
+    return '<div class="col" style="gap:10px"><div class="row" style="gap:8px;align-items:baseline"><h3 style="font-size:16px">' + title + '</h3><span class="s13 muted">' + note + '</span></div><div class="grid wide">' + ts.map(card).join('') + '</div></div>'; };
+  return '<section class="pg" style="gap:20px"><div class="col"><h2 style="font-size:20px">Tools</h2><div class="s14 muted">A switch on a green tool takes effect right away. Levels on the other tools are saved for later.</div></div>'
+    + grp('On the badge', 'Switches here take effect.', ['badge', 'planned']) + grp('Listed for later', 'Levels here are saved for later.', ['orange']) + grp('Other buildings', 'Listed for reference only.', ['other']) + '</section>';
+}
+function toolMatches(t) {
+  const q = S.addQ.trim().toLowerCase(); if (!q) return '';
+  const m = S.D.people.filter(p => !gone(p) && lvl(p, t) === 0 && !exOf(p, t) && p.name.toLowerCase().indexOf(q) >= 0).slice(0, 5);
+  if (!m.length) return '<div class="s13 muted">Nobody without access matches that name.</div>';
+  return m.map(p => '<button class="btn soft" style="text-align:left;font-weight:400" data-a="level" data-id="' + p.id + '" data-t="' + esc(t.id) + '" data-l="1">Add ' + esc(p.name) + ' as View <span class="muted">(' + esc(groupsOf(p)) + ')</span></button>').join('');
+}
+function vTool(t) {
+  const D = S.D, isManaged = t.kind !== 'other';
+  const rows = D.people.filter(p => lvl(p, t) > 0 || (!gone(p) && exOf(p, t))).map(p => ({ p: p, l: lvl(p, t) })).sort((a, b) => (b.l - a.l) || (a.p.name < b.p.name ? -1 : 1));
+  const n = rows.filter(x => x.l > 0).length;
+  const warn = t.kind === 'orange' ? 'Levels on this tool are saved for later.'
+    : (t.kind === 'planned' ? 'Not launched yet. The rules below take effect the day it goes live.' : (t.kind === 'other' ? esc(t.name) + ' has its own door staff and its own sign-in. The Badge Office does not control it.' : ''));
+  let h = '<section class="pg" style="gap:20px"><div><button class="link pad" data-a="go" data-v="tools">Back to all tools</button></div>'
+    + '<div class="panel" style="border-top:4px solid ' + BAR[t.kind] + '"><div class="row" style="gap:10px"><h2 style="font-size:24px">' + esc(t.name) + '</h2>' + tag(t) + '</div>'
+    + '<div class="row s14 muted" style="gap:24px"><span>Owner: <b>' + esc(t.owner) + '</b></span><span>Level set by the maker: <b>' + esc(t.audience) + '</b></span>' + (isManaged ? '<span>' + (n === 1 ? '1 person' : n + ' people') + (t.kind === 'badge' ? ' have access today' : ' in the plan') + '</span>' : '') + '</div>'
+    + (warn ? '<div class="warn">' + warn + '</div>' : '') + '</div>';
+  if (isManaged) {
+    h += '<div class="row" style="gap:16px;align-items:flex-start"><div class="col" style="flex:1 1 300px;min-width:0;gap:10px"><h3 style="font-size:16px">Blanket access</h3><div class="s13 muted">Everyone in these groups gets this level without anyone flipping a switch. Blanket rules are changed by a setup script, not on this page.</div>'
+      + (t.rules.length ? t.rules.map(r => '<div class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 14px"><span class="col" style="gap:2px"><span class="s12 muted">Group</span><span style="font-weight:600">' + esc(gLabel(r.target)) + '</span></span><span class="pill b" style="font-size:13px">' + L[r.level] + '</span></div>').join('') : '<div class="empty">No blanket rules. Access is person by person.</div>')
+      + '<div class="col" style="border-top:1px solid #E5E5E5;padding-top:12px;gap:6px"><label class="lbl" style="font-size:13px" for="addq">Give one more person access</label><input id="addq" type="search" value="' + esc(S.addQ) + '" placeholder="Type a name" style="width:100%"><div id="addm" class="col" style="gap:6px">' + toolMatches(t) + '</div></div></div>'
+      + '<div class="col" style="flex:2 1 480px;min-width:0;gap:10px"><h3 style="font-size:16px">Who has access</h3>'
+      + (rows.length ? '<table class="t"><thead><tr><th scope="col" style="width:26%">Person</th><th scope="col" style="width:26%">Groups</th><th scope="col" style="width:14%">Level</th><th scope="col">Where it comes from</th></tr></thead><tbody>'
+        + rows.map(x => '<tr><th scope="row"><button class="link" data-a="person" data-id="' + x.p.id + '">' + esc(x.p.name) + '</button></th><td>' + esc(groupsOf(x.p)) + '</td><td><span class="pill ' + (x.l === 0 ? 'n' : (x.l === 3 ? 'k' : 'b')) + '">' + L[x.l] + '</span></td><td>' + esc(source(x.p, t)) + '</td></tr>').join('') + '</tbody></table>'
+        : '<div class="empty">Nobody has access yet.</div>') + '</div></div>';
+  }
+  return h + '</section>';
+}
+
+function logRows() {
+  const q = S.logQ.trim().toLowerCase();
+  const rows = S.D.log.filter(g => (S.showOpens || g.what !== 'Opened the Badge Office') && (!q || ((g.who || '') + ' ' + (g.person || '') + ' ' + g.what).toLowerCase().indexOf(q) >= 0));
+  if (!rows.length) return '<div class="empty">No entries match.</div>';
+  return '<table class="t"><thead><tr><th scope="col" style="width:14%">When</th><th scope="col" style="width:20%">Changed by</th><th scope="col" style="width:20%">Person</th><th scope="col">What changed</th></tr></thead><tbody>'
+    + rows.map(g => { const p = g.person && S.D.pByName[g.person]; return '<tr><td>' + esc(et(g.at, true)) + '</td><td>' + esc(g.who) + '</td><th scope="row">' + (p ? '<button class="link" data-a="person" data-id="' + p.id + '">' + esc(g.person) + '</button>' : esc(g.person || '')) + '</th><td>' + esc(g.what) + '</td></tr>'; }).join('') + '</tbody></table>';
+}
+function vLog() {
+  const D = S.D, keys = D.people.filter(p => p.key && !gone(p));
+  return '<section class="pg" style="gap:14px"><div class="col"><h2 style="font-size:20px">Change log</h2><div class="s14 muted">Every switch, PIN reset, added person, termination and office opening is written down with who did it. Newest first.' + (D.log_total > D.log.length ? ' Showing the newest ' + D.log.length + ' of ' + D.log_total + '.' : '') + '</div></div>'
+    + '<div class="row" style="gap:16px;align-items:stretch"><div class="panel" style="flex:1 1 360px;padding:16px 18px;gap:10px"><h3 style="font-size:15px">Who can open the Badge Office</h3><div class="s14 muted" style="line-height:1.45">The Department Owners group, each with their own PIN of 8 digits or more. Everyone here has full access, and every change lands in this log under their own name.</div>'
+    + '<div class="row" style="gap:6px">' + keys.map(p => '<span class="pill n" style="font-size:13px;font-weight:400;color:#2A2A2A">' + esc(p.name) + '</span>').join('') + '</div></div>'
+    + '<div class="panel" style="flex:1 1 360px;padding:16px 18px;gap:10px"><h3 style="font-size:15px">How this log is kept</h3><ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.5"><li>The database writes each entry at the moment of the change. This page does not.</li><li>No page, PIN or key holder can edit or erase an entry.</li><li>Each entry carries the name on the badge that made it.</li><li>A change made straight in the database, outside this office, is logged as a direct database change.</li></ul></div></div>'
+    + '<div class="row" style="align-items:flex-end"><div class="col"><label class="lbl" for="logq">Find in the log</label><input id="logq" type="search" value="' + esc(S.logQ) + '" placeholder="A name or a word" style="width:280px"></div>'
+    + '<label class="row s14" style="gap:6px;min-height:44px"><input type="checkbox" id="logopens"' + (S.showOpens ? ' checked' : '') + '> Show office openings</label></div>'
+    + '<div id="logt">' + logRows() + '</div></section>';
+}
+
+/* ---------- pop-ups ---------- */
+function personForm(p) {
+  const D = S.D, m = S.modal;
+  const sel = (id, opts, val, blank) => '<select id="' + id + '">' + (blank ? '<option value="">' + blank + '</option>' : '') + opts.map(o => '<option' + (o === val ? ' selected' : '') + '>' + esc(o) + '</option>').join('') + '</select>';
+  return (p ? '' : '<div class="col"><label class="lbl" for="f-name">Full name</label><input id="f-name" type="text" maxlength="60" autocomplete="off" value="' + esc(m.name || '') + '"></div>')
+    + '<div class="col"><label class="lbl" for="f-title">Title (optional)</label><input id="f-title" type="text" maxlength="80" autocomplete="off" value="' + esc(p ? p.title : '') + '"></div>'
+    + '<div class="col"><label class="lbl" for="f-boss">Reports to</label>' + sel('f-boss', D.people.filter(x => !p || x.id !== p.id).map(x => x.name), p ? p.boss : (m.boss || ''), 'Nobody on file') + '</div>'
+    + '<div class="col"><span class="lbl">Groups, for blanket access</span><span class="s12 muted">"Whole group" gives everything its nested groups get. It is meant for the group\'s manager.</span><div class="gbox">' + D.groups.filter(g => !g.parent).map(g => { const kids = D.groups.filter(k => k.parent === g.name), mine = p ? p.groups : (m.groups || []); const box = (x, lab, ind) => '<label class="gchk' + (ind ? ' in' : '') + '"><input type="checkbox" class="f-grp" value="' + esc(x.name) + '"' + (mine.indexOf(x.name) >= 0 ? ' checked' : '') + '> ' + esc(lab) + '</label>'; return '<div class="ggrp">' + box(g, g.name + (kids.length ? ' (whole group)' : ''), false) + kids.map(k => box(k, k.name, true)).join('') + '</div>'; }).join('') + '</div></div>';
+}
+function renderModal() {
+  const m = S.modal, D = S.D; if (!m || !D) { $('modal').innerHTML = ''; return; }
+  const p = m.id && D.pById[m.id]; let h = '';
+  if (m.type === 'terminate' && p) {
+    h = '<h2>Terminate ' + esc(p.name) + '?</h2><div class="col" style="gap:6px"><span class="s13" style="font-weight:600;color:#324421">What this does, right away</span><ul><li>Turns off every tool on the badge.</li><li>Signs them out everywhere they are signed in.</li><li>Keeps their history, so past work still shows their name.</li></ul></div>'
+      + '<div class="s13 muted">It can be undone from their card, and both go in the change log under your name.</div>'
+      + '<div class="row" style="justify-content:flex-end;gap:8px"><button class="btn soft" data-a="close">Cancel</button><button class="btn danger" data-a="term-go" data-id="' + p.id + '">Terminate</button></div>';
+  } else if (m.type === 'reset' && p) {
+    const first = p.pin === 'none' || p.pin === 'unset';
+    h = '<h2>' + (first ? 'Issue a first badge for ' : 'Issue a temporary PIN for ') + esc(p.name) + '?</h2><ul>' + (first ? '<li>They get a badge and a temporary PIN.</li>' : '<li>Their current PIN stops working and they are signed out.</li>')
+      + '<li>The temporary PIN lasts 14 days. They pick their own at the next sign-in, and tools stay shut until they do.</li><li>You see the temporary PIN once, to hand to them in person.</li><li>This goes in the change log under your name.</li></ul>'
+      + '<div class="info">Every reset is logged and shown on their card.</div>'
+      + '<div class="row" style="justify-content:flex-end;gap:8px"><button class="btn soft" data-a="close">Cancel</button><button class="btn dark" data-a="reset-go" data-id="' + p.id + '">Issue temporary PIN</button></div>';
+  } else if (m.type === 'pin') {
+    h = '<h2>Temporary PIN for ' + esc(m.name) + '</h2><div class="bigpin" aria-label="Temporary PIN">' + esc(m.pin) + '</div>'
+      + '<ul><li>They sign in with the name <b>' + esc(m.name) + '</b> and this PIN, then choose their own.</li><li>Hand it over in person or by phone. Do not put it in Slack or email.</li><li>It is not shown again. If it gets lost, issue a new one.</li></ul>'
+      + '<div class="row" style="justify-content:flex-end"><button class="btn dark" data-a="close">I have written it down</button></div>';
+  } else if (m.type === 'add') {
+    h = '<h2>Add a person</h2><div class="s14 muted">They go on the list with no badge. Issue a first badge from their card when they need one.</div>' + personForm(null)
+      + '<div class="msg" id="f-msg" role="alert"></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn soft" data-a="close">Cancel</button><button class="btn dark" data-a="add-go">Add to the list</button></div>';
+  } else if (m.type === 'edit' && p) {
+    h = '<h2>Edit ' + esc(p.name) + '</h2><div class="s14 muted">Changing their groups moves their blanket access with it, right away.</div>' + personForm(p)
+      + '<div class="msg" id="f-msg" role="alert"></div><div class="row" style="justify-content:flex-end;gap:8px"><button class="btn soft" data-a="close">Cancel</button><button class="btn dark" data-a="edit-go" data-id="' + p.id + '">Save</button></div>';
+  }
+  $('modal').innerHTML = h ? '<div class="ov"><div class="dlg" role="dialog" aria-modal="true">' + h + '</div></div>' : '';
+  const f = $('modal').querySelector('input[type=text],button.dark,button.danger'); if (f && m.type !== 'terminate') f.focus();
+}
+function formRead() {
+  const o = { title: $('f-title').value.trim(), reports_to: $('f-boss').value, groups: Array.from(document.querySelectorAll('.f-grp:checked')).map(x => x.value) };
+  if ($('f-name')) o.name = $('f-name').value.trim().replace(/\s+/g, ' ');
+  return o;
+}
+
+/* ---------- clicks and typing ---------- */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-a]'); if (!b || b.disabled) return;
+  const a = b.dataset.a, id = b.dataset.id ? Number(b.dataset.id) : null;
+  if (a === 'g-signin') return gateSignIn();
+  if (a === 'g-setpin') return gateSetPin();
+  if (a === 'g-reopen') return gateReopen();
+  if (a === 'g-cancel' || a === 'signout') return signOut('');
+  if (!S.D) return;
+  if (a === 'go') { S.view = b.dataset.v; S.modal = null; render(); window.scrollTo(0, 0); return; }
+  if (a === 'grp') { S.grp = b.dataset.d; render(); return; }
+  if (a === 'person') { S.view = 'person'; S.person = id; S.modal = null; render(); window.scrollTo(0, 0); return; }
+  if (a === 'tool') { S.view = 'tool'; S.tool = b.dataset.id; S.addQ = ''; render(); window.scrollTo(0, 0); return; }
+  if (a === 'close') { S.modal = null; renderModal(); return; }
+  if (a === 'level') { const l = b.dataset.l === 'default' ? null : Number(b.dataset.l); if (b.getAttribute('aria-pressed') === 'true') return; return act('bo_set_level', { p_person: id, p_tool: b.dataset.t, p_level: l }, r => { S.addQ = ''; if (r.changed) toast('Saved and logged.'); }); }
+  if (a === 'room') return act('bo_set_room', { p_person: id, p_tool: b.dataset.t, p_room: b.dataset.r, p_on: b.dataset.on === 'true' }, () => toast('Saved and logged.'));
+  if (a === 'term-open') { S.modal = { type: 'terminate', id: id }; return renderModal(); }
+  if (a === 'reset-open') { S.modal = { type: 'reset', id: id }; return renderModal(); }
+  if (a === 'add-open') { S.modal = { type: 'add' }; return renderModal(); }
+  if (a === 'edit-open') { S.modal = { type: 'edit', id: id }; return renderModal(); }
+  if (a === 'term-go') { S.modal = null; return act('bo_terminate', { p_person: id }, () => toast('Terminated and logged.')); }
+  if (a === 'restore') return act('bo_restore', { p_person: id }, () => toast('Termination undone and logged.'));
+  if (a === 'unlock') return act('bo_unlock', { p_person: id }, () => toast('Lock cleared and logged.'));
+  if (a === 'reset-go') { const nm = S.D.pById[id].name; return act('bo_issue_pin', { p_person: id }, r => { S.modal = { type: 'pin', name: r.sign_in_name || nm, pin: r.temp_pin }; }); }
+  if (a === 'add-go') { const o = formRead(); if (!o.name || o.name.length < 3) { $('f-msg').textContent = ERR.name_needed; return; } if (!o.groups.length) { $('f-msg').textContent = ERR.group_needed; return; } S.modal = { type: 'add', name: o.name, groups: o.groups, boss: o.reports_to };
+    return act('bo_add_person', { p: o }, r => { S.modal = null; S.view = 'person'; S.person = r.id; toast('Added and logged.'); }); }
+  if (a === 'edit-go') { const o = formRead(); if (!o.groups.length) { $('f-msg').textContent = ERR.group_needed; return; } return act('bo_save_person', { p_person: id, p: o }, r => { S.modal = null; toast(r.changed ? 'Saved and logged.' : 'Nothing changed.'); }); }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target; if (!S.D) return;
+  if (t.id === 'q') { S.q = t.value; $('pgrid').innerHTML = peopleGrid(); $('psum').textContent = peopleSummary(); }
+  else if (t.id === 'addq') { S.addQ = t.value; $('addm').innerHTML = toolMatches(S.D.tById[S.tool]); }
+  else if (t.id === 'logq') { S.logQ = t.value; $('logt').innerHTML = logRows(); }
+  else if (t.id === 'logopens') { S.showOpens = t.checked; $('logt').innerHTML = logRows(); }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' && ev.target.tagName === 'INPUT' && !S.D) { const b = document.querySelector('.gate button.dark'); if (b) { ev.preventDefault(); b.click(); } }
+  if (ev.key === 'Escape' && S.modal && S.modal.type !== 'pin') { S.modal = null; renderModal(); }
+});
+renderGate();
+</script>
+</body>
+</html>
